@@ -1,15 +1,27 @@
 {
   "domain": "housecall",
   "name": "HouseCall",
-  "after_dependencies": ["mobile_app", "person", "tts"],
-  "codeowners": ["@Degederon"],
+  "after_dependencies": [
+    "mobile_app",
+    "person",
+    "tts"
+  ],
+  "categories": [
+    "messaging_notifications"
+  ],
+  "codeowners": [
+    "@Degederon"
+  ],
   "config_flow": true,
-  "dependencies": ["http", "frontend"],
+  "dependencies": [
+    "http",
+    "frontend"
+  ],
   "documentation": "https://github.com/Degederon/HouseCall",
   "integration_type": "service",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/Degederon/HouseCall/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "3.1.0"
+  "version": "3.1.1"
 }
