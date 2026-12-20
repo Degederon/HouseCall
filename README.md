@@ -1,19 +1,23 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Degederon/HouseCall/main/docs/images/icon.png" alt="HouseCall icon" width="128">
+<img src="https://raw.githubusercontent.com/Degederon/HouseCall/main/docs/images/icon.png" alt="HouseCall icon" width="96">
 
 # HouseCall
 
 **Every alert in the house, in one place.**
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
-[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-3.1.0-6E56CF.svg)](CHANGELOG.md)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![Version](https://img.shields.io/badge/version-3.1.1-6E56CF.svg)](CHANGELOG.md)
+[![Languages](https://img.shields.io/badge/languages-English-green.svg)](custom_components/housecall/translations)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 </div>
 
-Beautiful design and ease of use. https://github.com/Degederon/HouseCall
+Created by Degederon as a concept Home Assistant notification application. [Be sure to post your comments and feedback!](https://github.com/Degederon/HouseCall/issues)
+
+[![Open your Home Assistant instance and open HouseCall inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=HouseCall&category=integration)
+[![Open your Home Assistant instance and start setting up HouseCall.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=housecall)
 
 HouseCall makes sending alerts in Home Assistant simple:
 
@@ -38,21 +42,24 @@ It matches the look of [Glass Message Board](https://github.com/Degederon/GlassM
 10. [Use HouseCall in automations](#use-housecall-in-automations)
 11. [Card options](#card-options)
 12. [Troubleshooting](#troubleshooting)
+13. [Privacy](#privacy)
+14. [Comments and feedback](#comments-and-feedback)
+15. [License](#license)
 
 ## What HouseCall does
 
 | Feature | What it means for you |
 |---|---|
-| **People, not devices** | Send to *Me*, *Jay* or *Everyone*. HouseCall finds each person's phone by itself. |
-| **Three levels of urgency** | Quiet notes, ordinary messages, or loud alarms. See [below](#the-three-levels-of-urgency). |
-| **Quiet hours** | Ordinary messages wait until morning. Alarms always get through. |
-| **"I'm on it"** | One tap stops the alarm on everyone's phone and tells the others who's handling it. |
-| **Speakers** | Alarms are read aloud on the speakers you choose. |
-| **Glass Message Board** | Every message also appears as a note on your board. |
-| **Telegram** | Optionally reach people on Telegram, with an **I'm on it** button on alarms. Built in and free, nothing else to install. |
-| **Send a test message** | Check that someone can be reached, without a real alarm. |
-| **Frosted-glass card** | Today's messages, who's home, and a message box, all in one card. |
-| **No YAML** | Everything is set up from the Home Assistant screens. |
+| 👨‍👩‍👧 **People, not devices** | Send to *Me*, *Jay* or *Everyone*. HouseCall finds each person's phone by itself. |
+| 🚦 **Three levels of urgency** | Quiet notes, ordinary messages, or loud alarms. See [below](#the-three-levels-of-urgency). |
+| 🌙 **Quiet hours** | Ordinary messages wait until morning. Alarms always get through. |
+| ✋ **"I'm on it"** | One tap stops the alarm on everyone's phone and tells the others who's handling it. |
+| 🔊 **Speakers** | Alarms are read aloud on the speakers you choose. |
+| 🪟 **Glass Message Board** | Every message also appears as a note on your board. |
+| ✈️ **Telegram** | Optionally reach people on Telegram, with an **I'm on it** button on alarms. Built in and free, nothing else to install. |
+| 🧪 **Send a test message** | Check that someone can be reached, without a real alarm. |
+| 🧊 **Frosted-glass card** | Today's messages, who's home, and a message box, all in one card. |
+| 🖱️ **No YAML** | Everything is set up from the Home Assistant screens. |
 
 ## Take a tour
 
@@ -108,6 +115,17 @@ Do these five steps once, in order.
 
 ### Step 1: Install HouseCall
 
+**One click (HACS)**
+
+1. Select this button. It opens HouseCall in HACS on your own Home Assistant:
+
+   [![Open your Home Assistant instance and open HouseCall inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=HouseCall&category=integration)
+
+2. If a box asks you to confirm your Home Assistant address, check it and select **Open link**.
+3. If HACS asks to add the repository, select **Add**.
+4. Select **Download**, then **Download** again.
+5. Restart Home Assistant: **Settings → System → ⏻ (top right) → Restart Home Assistant**.
+
 **Home Assistant 2026.11 and later (Marketplace)**
 
 1. Go to **Settings → Marketplace**.
@@ -115,7 +133,7 @@ Do these five steps once, in order.
 3. Open **HouseCall** and select **Install**.
 4. Restart Home Assistant: **Settings → System → ⏻ (top right) → Restart Home Assistant**.
 
-**Earlier versions (HACS)**
+**HACS by hand**
 
 1. In HACS, open **⋮ → Custom repositories**.
 2. Paste `https://github.com/Degederon/HouseCall`, choose **Integration**, and select **Add**.
@@ -502,10 +520,20 @@ max_items: 20             # how many messages to show
 
 Still stuck? Go to **Settings → System → Logs**, search for `housecall`, and include what you find when you [report a problem](https://github.com/Degederon/HouseCall/issues).
 
-## Contributing
+## Privacy
 
-Bug reports and pull requests are welcome. When reporting a problem, please include your Home Assistant version, your phone type, and any relevant entries from the Home Assistant log.
+- **HouseCall runs entirely inside your Home Assistant.** It has no account, no cloud service of its own, and no tracking or analytics.
+- **Your messages stay in your house.** The message history (the last 100 messages) is stored in your Home Assistant, in the file `.storage/housecall.history`. **Clear history** deletes it.
+- **Phones** get messages the way every Home Assistant notification travels: through the Home Assistant app's own notification service.
+- **Telegram is off unless you switch it on.** When it's on, messages for people linked to Telegram go through Telegram's servers to their chat. Your bot token is stored only in your Home Assistant settings.
+- **Nothing else leaves your house.** HouseCall doesn't send names, presence or messages anywhere else.
+
+## Comments and feedback
+
+HouseCall is a concept app, and your ideas shape what comes next. [Open an issue](https://github.com/Degederon/HouseCall/issues) to report a problem, suggest a feature, or just say what you think. When reporting a problem, please include your Home Assistant version, your phone type, and any relevant entries from the Home Assistant log.
+
+Pull requests are welcome too.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+[MIT](LICENSE) © 2026 Degederon
