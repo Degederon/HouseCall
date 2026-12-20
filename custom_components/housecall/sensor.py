@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 from typing import Any
 
 from homeassistant.components.sensor import SensorEntity
@@ -55,7 +56,9 @@ class HouseCallSensor(SensorEntity):
         start, end = self.hub.quiet_window()
         opts = self.hub.opts
         return {
-            "history": self.hub.history[:50],
+            # A fresh copy each time: the hub edits messages in place (repeats, status),
+            # and Home Assistant only updates the card when the attributes compare different.
+            "history": copy.deepcopy(self.hub.history[:50]),
             "people": [
                 {"id": p["id"], "name": p["name"], "home": p["home"], "phones": len(p["services"]), "apps": len(self.hub.person_builtins(p)), "custom": p["custom"]}
                 for p in self.hub.people()

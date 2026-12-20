@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file.
 
+## [3.1.1] - 2026-12-20
+
+### Fixed
+
+- **The card now updates when an alert repeats or changes status.** Before, "repeated 2×" and a Normal message going out after quiet hours didn't show on the card until something else changed.
+- **No blank strip at the bottom of the card.** The space for the "Sent" message only appears while the message is showing.
+- **If HouseCall isn't running, the card shows one short line** instead of an empty message box with a Send button that can't work.
+
+### Added
+
+- **Ready for the HACS default list.** Automatic HACS and Hassfest checks run on every change and once a week, and the integration lists its category (Messaging & notifications) for the Home Assistant Marketplace.
+
 ## [3.1.0] - 2026-11-14
 
 ### Removed

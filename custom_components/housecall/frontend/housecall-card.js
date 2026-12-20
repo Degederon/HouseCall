@@ -123,8 +123,11 @@
     .send:active { transform:scale(0.98); }
     .send span { width:17px; height:17px; display:block; }
     .send[disabled] { opacity:.6; cursor:default; }
-    .toast { font-size:13px; color:#7CF0B5; min-height:18px; margin-top:10px; }
+    .toast { font-size:13px; color:#7CF0B5; margin-top:10px; }
+    .toast:empty { display:none; }
     .err { padding:16px; color:#FFB0B0; }
+    .card.nosensor .composer, .card.nosensor .people, .card.nosensor .pills { display:none; }
+    .card.nosensor .people + .grid { margin-top:0; }
     button:focus-visible { outline:2px solid #7FE3FF; outline-offset:2px; }
   `;
 
@@ -248,8 +251,11 @@
 
     _update(st) {
       const $ = this.$;
+      const card = this.shadowRoot.querySelector("ha-card");
+      // HouseCall not loaded (yet): show one short line, not an empty composer.
+      card.classList.toggle("nosensor", !st);
       if (!st) {
-        $("feed").innerHTML = `<div class="err">Can't find <b>${esc(this._config.entity)}</b>. Is HouseCall set up?</div>`;
+        $("feed").innerHTML = `<div class="err">Can't find <b>${esc(this._config.entity)}</b>. Is HouseCall set up and running?</div>`;
         return;
       }
       const a = st.attributes;
